@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de saúde dos serviços</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-alarme="nao">
+  <header>
+    <div>
+      <h1>Saúde dos serviços</h1>
+      <p id="resumo" aria-live="polite">Carregando…</p>
+    </div>
+    <div class="acoes">
+      <button id="som" type="button" aria-pressed="false">Ativar som do alarme</button>
+      <button id="silenciar" type="button" hidden>Silenciar por 5 min</button>
+    </div>
+  </header>
+  <main id="lista" aria-label="Serviços monitorados"></main>
+  <dialog id="confirmar">
+    <form method="dialog">
+      <h2>Reiniciar <span id="confirmar-nome"></span>?</h2>
+      <p>O comando configurado para este serviço será executado no servidor.</p>
+      <menu>
+        <button value="cancelar" type="submit">Cancelar</button>
+        <button value="sim" type="submit" class="perigo" id="confirmar-sim">Reiniciar</button>
+      </menu>
+    </form>
+  </dialog>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

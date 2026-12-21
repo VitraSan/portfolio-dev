@@ -1,0 +1,20 @@
+:root { font-family: system-ui, "Segoe UI", sans-serif; color: #1b1f24; background: #f4f5f7; }
+main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: .25rem; }
+.sub { color: #5b6470; margin-top: 0; }
+form { display: grid; gap: 1rem; background: #fff; padding: 1.25rem; border-radius: 8px; border: 1px solid #dde1e6; }
+label { display: grid; gap: .25rem; font-weight: 600; }
+.linha { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.check { display: flex; gap: .4rem; font-weight: 400; align-items: center; }
+input[type="text"], #esperado { font: 1.1rem ui-monospace, Consolas, monospace; padding: .5rem; border: 1px solid #b8c0c8; border-radius: 6px; }
+canvas { width: 100%; height: auto; border: 1px dashed #b8c0c8; background: #fff; }
+button { font: inherit; padding: .6rem 1rem; border-radius: 6px; border: 1px solid #1d4ed8; background: #2563eb; color: #fff; cursor: pointer; justify-self: start; }
+button[type="button"] { background: #fff; color: #1d4ed8; }
+button:disabled { opacity: .6; cursor: progress; }
+#resultado { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: 8px; font-size: 1.1rem; }
+#resultado[data-estado="vazio"] { display: none; }
+#resultado[data-estado="lendo"] { background: #e8eefc; }
+#resultado[data-estado="ok"] { background: #dcf5e6; border: 2px solid #1f9d55; }
+#resultado[data-estado="erro"] { background: #fde2e1; border: 2px solid #d43c3a; }
+.codigo { font: 1.3rem ui-monospace, Consolas, monospace; letter-spacing: .08em; }
+.codigo mark { background: #d43c3a; color: #fff; }
