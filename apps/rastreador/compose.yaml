@@ -1,0 +1,50 @@
+# docker compose up --build   → painel em http://localhost:4300, com a linha simulada
+name: rastreador
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: apps/rastreador/Dockerfile
+    ports: ["127.0.0.1:4300:4300"]
+    environment:
+      KAFKA: kafka:9092
+      BANCO_URL: jdbc:postgresql://banco:5432/rastreador
+      RASTREADOR_SIMULADOR: "true"
+      RASTREADOR_LIMITE: 15s
+      RASTREADOR_JANELA: 5m
+    mem_limit: 512m
+    depends_on:
+      kafka: { condition: service_healthy }
+      banco: { condition: service_healthy }
+
+  kafka:
+    image: apache/kafka-native:4.4.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: nc -z localhost 9092
+      interval: 2s
+      retries: 30
+
+  # senha só de demonstração: o banco não é acessível de fora da rede do compose
+  banco:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: rastreador
+      POSTGRES_USER: rastreador
+      POSTGRES_PASSWORD: rastreador
+    healthcheck:
+      test: pg_isready -U rastreador
+      interval: 2s
+      retries: 30

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rastreador de produção</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-conexao="abrindo">
+  <header>
+    <div>
+      <h1>Rastreador de produção</h1>
+      <p id="conexao" role="status">Conectando…</p>
+    </div>
+    <dl>
+      <div><dt>Na linha</dt><dd id="na-linha">–</dd></div>
+      <div><dt>Atrasados</dt><dd id="atrasados">–</dd></div>
+      <div><dt>Concluídos</dt><dd id="concluidos">–</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <p id="aviso" role="status"></p>
+    <ol id="linha"></ol>
+  </main>
+
+  <dialog id="trajeto" aria-labelledby="trajeto-titulo">
+    <h2 id="trajeto-titulo"></h2>
+    <table>
+      <thead><tr><th>Estação</th><th>Entrada</th><th>Saída</th><th>Tempo</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <form method="dialog"><button>Fechar</button></form>
+  </dialog>
+</body>
+</html>

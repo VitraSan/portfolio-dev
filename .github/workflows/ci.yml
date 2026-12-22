@@ -31,3 +31,23 @@ jobs:
           name: relatorios
           path: '**/target/*-reports/'
           retention-days: 7
+
+  compose:
+    name: rastreador no Docker Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/rastreador
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: Os carros simulados chegam ao painel
+        run: |
+          for i in $(seq 1 60); do
+            curl -s localhost:4300/api/linha | grep -q '"numero":"0002"' && exit 0
+            sleep 2
+          done
+          echo "nenhum carro no painel" && exit 1
+      - run: docker compose logs
+        if: failure()

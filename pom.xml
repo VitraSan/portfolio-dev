@@ -22,6 +22,7 @@
     <module>apps/painel-saude</module>
     <module>apps/ocr-poka-yoke</module>
     <module>apps/chat-confirmacao</module>
+    <module>apps/rastreador</module>
     <module>estudos/perf-consulta</module>
   </modules>
 

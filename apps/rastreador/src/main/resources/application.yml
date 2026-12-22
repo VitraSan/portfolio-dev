@@ -1,0 +1,44 @@
+server:
+  port: 4300
+
+spring:
+  datasource:
+    url: ${BANCO_URL:jdbc:postgresql://localhost:5432/rastreador}
+    username: ${BANCO_USUARIO:rastreador}
+    password: ${BANCO_SENHA:rastreador}
+    hikari:
+      connection-timeout: 5000 # ms
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  kafka:
+    bootstrap-servers: ${KAFKA:localhost:9092}
+    consumer:
+      group-id: rastreador
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+      properties:
+        max.block.ms: 5000
+    listener:
+      # um consumidor por partição
+      concurrency: 3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+rastreador:
+  topico: linha.eventos
+  topico-invalidos: linha.eventos.invalidos
+  # tempo máximo de um carro numa estação antes de ser dado como atrasado
+  limite: 90s
+  # período considerado na média de cada estação
+  janela: 30m
+  transmissao: 1s
+  simulador: false
