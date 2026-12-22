@@ -45,9 +45,11 @@ jobs:
       - name: Os carros simulados chegam ao painel
         run: |
           for i in $(seq 1 60); do
-            curl -s localhost:4300/api/linha | grep -q '"numero":"0002"' && exit 0
+            curl -s -u operador:demonstracao localhost:4300/api/linha | grep -q '"numero":"0002"' && exit 0
             sleep 2
           done
           echo "nenhum carro no painel" && exit 1
+      - name: Sem login não entra
+        run: test "$(curl -s -o /dev/null -w '%{http_code}' localhost:4300/api/linha)" = 401
       - run: docker compose logs
         if: failure()

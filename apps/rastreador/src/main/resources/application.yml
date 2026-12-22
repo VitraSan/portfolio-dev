@@ -1,5 +1,13 @@
 server:
   port: 4300
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: strict
+        # ligue quando houver HTTPS na frente
+        secure: ${COOKIE_SEGURO:false}
 
 spring:
   datasource:
@@ -42,3 +50,8 @@ rastreador:
   janela: 30m
   transmissao: 1s
   simulador: false
+  # tempo de espera depois de 5 senhas erradas seguidas
+  bloqueio: 1m
+  contas-demo: false
+  # cria o usuário "admin" quando ainda não há nenhum
+  admin-senha: ${ADMIN_SENHA:}

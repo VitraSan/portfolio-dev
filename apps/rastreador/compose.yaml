@@ -11,6 +11,8 @@ services:
       KAFKA: kafka:9092
       BANCO_URL: jdbc:postgresql://banco:5432/rastreador
       RASTREADOR_SIMULADOR: "true"
+      # logins operador, lider e admin, com a senha pública "demonstracao"
+      RASTREADOR_CONTAS_DEMO: "true"
       RASTREADOR_LIMITE: 15s
       RASTREADOR_JANELA: 5m
     mem_limit: 512m

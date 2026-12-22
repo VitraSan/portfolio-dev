@@ -10,7 +10,7 @@ Os projetos de teste e a documentação de QA ficam no [portfolio-qa](https://gi
 |---|---|---|
 | [`packages/turno`](packages/turno) | O 3º turno cruza a meia-noite; a produção da madrugada caía no dia errado | Regras de data com `java.time`; teste que varre 48 horas minuto a minuto |
 | [`packages/sequencia`](packages/sequencia) | O sistema de origem pulava uma sequência e faltava peça na linha | Detector de lacuna com virada do contador; Code 128 e ZPL do zero; prévia em SVG |
-| [`apps/rastreador`](apps/rastreador) | Ninguém sabia onde estava cada carro nem qual estação segurava a linha | Kafka, PostgreSQL e JPA; evento repetido, fora de ordem ou inválido; painel ao vivo; Docker Compose |
+| [`apps/rastreador`](apps/rastreador) | Ninguém sabia onde estava cada carro nem qual estação segurava a linha | Kafka, PostgreSQL e JPA; evento repetido, fora de ordem ou inválido; painel ao vivo; login com perfis e auditoria; Docker Compose |
 | [`apps/painel-saude`](apps/painel-saude) | Serviço caía e só se descobria quando a linha parava | Painel com alarme, restart seguro e E2E com Playwright |
 | [`apps/ocr-poka-yoke`](apps/ocr-poka-yoke) | Etiqueta trocada na peça | OCR no servidor e offline; comparação por distância de edição; dígito verificador de VIN |
 | [`packages/lazy-rehash`](packages/lazy-rehash) | Senhas antigas em texto puro | Migração para scrypt no próximo login, sem resetar ninguém |
@@ -22,9 +22,9 @@ Os projetos de teste e a documentação de QA ficam no [portfolio-qa](https://gi
 Requer Java 21 e Maven 3.9; o rastreador e a suíte completa usam Docker. No Linux, o OCR também precisa de `sudo apt-get install tesseract-ocr`.
 
 ```bash
-mvn verify                                              # 136 testes unitários e de integração, sem Docker
-mvn verify -Pe2e                                        # mais 18 com navegador, Kafka e PostgreSQL (precisa do Docker)
-docker compose -f apps/rastreador/compose.yaml up --build  # rastreador em http://localhost:4300
+mvn verify                                              # 137 testes unitários e de integração, sem Docker
+mvn verify -Pe2e                                        # mais 44 com navegador, Kafka e PostgreSQL (precisa do Docker)
+docker compose -f apps/rastreador/compose.yaml up --build  # rastreador em http://localhost:4300 (login lider, senha demonstracao)
 mvn -pl apps/painel-saude spring-boot:test-run@demo     # painel em http://localhost:4100
 mvn -pl apps/ocr-poka-yoke spring-boot:run              # OCR em http://localhost:4200
 mvn -pl estudos/perf-consulta compile exec:java         # benchmark da consulta (cerca de 1 minuto)

@@ -19,6 +19,14 @@
       <div><dt>Atrasados</dt><dd id="atrasados">–</dd></div>
       <div><dt>Concluídos</dt><dd id="concluidos">–</dd></div>
     </dl>
+    <nav class="acoes" aria-label="Ações">
+      <span id="eu"></span>
+      <button type="button" id="abrir-evento" hidden>Registrar evento</button>
+      <button type="button" id="abrir-invalidos" hidden>Mensagens inválidas</button>
+      <a id="ir-usuarios" href="usuarios.html" hidden>Usuários</a>
+      <button type="button" id="abrir-senha">Trocar senha</button>
+      <button type="button" id="sair">Sair</button>
+    </nav>
   </header>
 
   <main>
@@ -33,6 +41,37 @@
       <tbody></tbody>
     </table>
     <form method="dialog"><button>Fechar</button></form>
+  </dialog>
+
+  <dialog id="evento" aria-labelledby="evento-titulo">
+    <h2 id="evento-titulo">Registrar evento</h2>
+    <form class="campos">
+      <label>Carro <input name="carro" required maxlength="20" pattern="[A-Z0-9\-]+" title="Letras maiúsculas, números ou hífen" autocomplete="off"></label>
+      <label>Estação <select name="estacao"></select></label>
+      <label>Tipo <select name="tipo"><option value="ENTRADA">Entrada</option><option value="SAIDA">Saída</option></select></label>
+      <p class="resultado" role="status"></p>
+      <div class="acoes"><button type="button" data-fechar>Fechar</button><button type="submit" class="principal">Registrar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="invalidos" aria-labelledby="invalidos-titulo">
+    <h2 id="invalidos-titulo">Mensagens inválidas</h2>
+    <div class="rolagem"><table>
+      <thead><tr><th>Recebida</th><th>Motivo</th><th>Conteúdo</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <form method="dialog"><button>Fechar</button></form>
+  </dialog>
+
+  <dialog id="senha" aria-labelledby="senha-titulo">
+    <h2 id="senha-titulo">Trocar senha</h2>
+    <form class="campos">
+      <p>Ao trocar, todas as suas sessões são encerradas, inclusive esta.</p>
+      <label>Senha atual <input name="atual" type="password" required autocomplete="current-password"></label>
+      <label>Nova senha (12 caracteres ou mais) <input name="nova" type="password" required minlength="12" autocomplete="new-password"></label>
+      <p class="resultado" role="status"></p>
+      <div class="acoes"><button type="button" data-fechar>Fechar</button><button type="submit" class="principal">Trocar</button></div>
+    </form>
   </dialog>
 </body>
 </html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usuários · Rastreador de produção</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="usuarios.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Usuários</h1>
+    <nav class="acoes"><a href="./">Voltar ao painel</a></nav>
+  </header>
+  <main class="colunas">
+    <section>
+      <h2>Contas</h2>
+      <p id="resultado" class="resultado" role="status"></p>
+      <div class="rolagem"><table id="contas">
+        <thead><tr><th>Login</th><th>Nome</th><th>Perfil</th><th>Estação</th><th>Situação</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Nova conta</h2>
+      <form id="nova" class="campos">
+        <label>Login <input name="login" required minlength="3" maxlength="30" autocomplete="off" autocapitalize="none"></label>
+        <label>Nome <input name="nome" required maxlength="80" autocomplete="off"></label>
+        <label>Senha inicial (12 caracteres ou mais) <input name="senha" type="password" required minlength="12" autocomplete="new-password"></label>
+        <label>Perfil <select name="perfil"></select></label>
+        <label>Estação <select name="estacao"></select></label>
+        <p class="resultado" role="status"></p>
+        <button type="submit" class="principal">Criar conta</button>
+      </form>
+    </section>
+    <section class="larga">
+      <h2>Auditoria</h2>
+      <div class="rolagem"><table id="auditoria">
+        <thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Detalhe</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+  </main>
+</body>
+</html>

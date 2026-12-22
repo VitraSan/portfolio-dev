@@ -8,6 +8,7 @@ import static io.github.vitrasan.rastreador.dominio.Evento.Tipo.SAIDA;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
+import io.github.vitrasan.rastreador.acesso.ContasIniciais;
 import io.github.vitrasan.rastreador.dados.Rastreamento;
 import io.github.vitrasan.rastreador.dominio.Evento;
 import io.github.vitrasan.rastreador.dominio.Passagem;
@@ -40,16 +41,17 @@ class RastreadorIT extends BaseIT {
     private JsonMapper json;
 
     private HttpResponse<String> get(String caminho) throws Exception {
-        return HTTP.send(HttpRequest.newBuilder(uri(caminho)).build(), BodyHandlers.ofString());
+        return HTTP.send(pedido(caminho).build(), BodyHandlers.ofString());
     }
 
     private HttpResponse<String> post(String corpo) throws Exception {
-        return HTTP.send(HttpRequest.newBuilder(uri("/api/eventos")).header("content-type", "application/json")
+        return HTTP.send(pedido("/api/eventos").header("content-type", "application/json")
                 .POST(BodyPublishers.ofString(corpo)).build(), BodyHandlers.ofString());
     }
 
-    private URI uri(String caminho) {
-        return URI.create("http://localhost:" + porta + caminho);
+    private HttpRequest.Builder pedido(String caminho) {
+        return HttpRequest.newBuilder(URI.create("http://localhost:" + porta + caminho))
+                .header("authorization", basic("lider", ContasIniciais.SENHA_DEMO));
     }
 
     private Trajeto trajeto(String carro) {
@@ -150,10 +152,10 @@ class RastreadorIT extends BaseIT {
     void aoVivo() throws Exception {
         publicar(evento("V1", SOLDA, ENTRADA, 5));
         esperarEventos("V1", 1);
-        var r = HTTP.send(HttpRequest.newBuilder(uri("/api/linha/ao-vivo")).build(), BodyHandlers.ofInputStream());
+        var r = HTTP.send(pedido("/api/linha/ao-vivo").build(), BodyHandlers.ofInputStream());
         try (BufferedReader leitor = new BufferedReader(new InputStreamReader(r.body()))) {
-            String primeira = leitor.readLine();
-            assertThat(primeira).startsWith("data:").contains("\"numero\":\"V1\"");
+            String primeira = leitor.lines().filter(l -> l.startsWith("data:")).findFirst().orElseThrow();
+            assertThat(primeira).contains("\"numero\":\"V1\"");
             assertThat(json.readTree(primeira.substring(5)).get("postos")).hasSize(6);
         }
     }

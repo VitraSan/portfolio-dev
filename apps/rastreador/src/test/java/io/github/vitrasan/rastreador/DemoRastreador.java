@@ -7,6 +7,7 @@ class DemoRastreador {
 
     public static void main(String[] args) {
         SpringApplication.from(RastreadorApplication::main).with(Conteineres.class)
-                .run("--rastreador.simulador=true", "--rastreador.limite=15s", "--rastreador.janela=5m");
+                .run("--rastreador.simulador=true", "--rastreador.contas-demo=true",
+                         "--rastreador.limite=15s", "--rastreador.janela=5m");
     }
 }
