@@ -3,17 +3,18 @@
 Reprodução, com SQLite e dados sintéticos, de uma tela de passagens de catraca que levava ~35 s.
 
 ```bash
-node estudos/perf-consulta/bench.ts 2000 30
+mvn -pl estudos/perf-consulta compile exec:java                          # 2.000 pessoas × 30 dias
+mvn -pl estudos/perf-consulta compile exec:java -Dexec.args="500 10"     # menor e mais rápido
 ```
 
-Resultado nesta máquina (2.000 pessoas × 30 dias = 215.200 passagens):
+Resultado nesta máquina (2.000 pessoas × 30 dias = 215.588 passagens):
 
 | Versão | Tempo |
 |---|---:|
-| 1. Original: N+1, `substr()` na coluna, sem índice | 54.125 ms |
-| 2. Só a reescrita, sem índice | 13,8 ms |
-| 3. Original com índice | 42.304 ms |
-| 4. Reescrita com índice | **7,9 ms** |
+| 1. Original: N+1, `substr()` na coluna, sem índice | 20.934 ms |
+| 2. Só a reescrita, sem índice | 10,3 ms |
+| 3. Original com índice | 17.423 ms |
+| 4. Reescrita com índice | **3,9 ms** |
 
 **O que a tabela ensina**
 - O ganho veio de reescrever, não do índice: a versão 3 mostra que índice em consulta mal escrita quase não ajuda.

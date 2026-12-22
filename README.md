@@ -8,32 +8,32 @@ Os projetos de teste e a documentação de QA ficam no [portfolio-qa](https://gi
 
 | Projeto | Problema real | O que mostra |
 |---|---|---|
-| [`packages/turno`](packages/turno) | O 3º turno cruza a meia-noite; a produção da madrugada caía no dia errado | Regras de data sem depender de fuso; teste que varre o dia inteiro |
+| [`packages/turno`](packages/turno) | O 3º turno cruza a meia-noite; a produção da madrugada caía no dia errado | Regras de data com `java.time`; teste que varre 48 horas minuto a minuto |
 | [`packages/sequencia`](packages/sequencia) | O sistema de origem pulava uma sequência e faltava peça na linha | Detector de lacuna com virada do contador; Code 128 e ZPL do zero; prévia em SVG |
 | [`apps/painel-saude`](apps/painel-saude) | Serviço caía e só se descobria quando a linha parava | Painel com alarme, restart seguro e E2E com Playwright |
-| [`apps/ocr-poka-yoke`](apps/ocr-poka-yoke) | Etiqueta trocada na peça | OCR no navegador e offline; comparação por distância de edição; dígito verificador de VIN |
+| [`apps/ocr-poka-yoke`](apps/ocr-poka-yoke) | Etiqueta trocada na peça | OCR no servidor e offline; comparação por distância de edição; dígito verificador de VIN |
 | [`packages/lazy-rehash`](packages/lazy-rehash) | Senhas antigas em texto puro | Migração para scrypt no próximo login, sem resetar ninguém |
-| [`estudos/perf-consulta`](estudos/perf-consulta) | Tela de passagens levava ~35 s | Benchmark reproduzível: de 54 s para 8 ms |
+| [`estudos/perf-consulta`](estudos/perf-consulta) | Tela de passagens levava ~35 s | Benchmark reproduzível: de 21 s para 4 ms |
 | [`apps/chat-confirmacao`](apps/chat-confirmacao) | Assistente com acesso a dados não pode alterar nada sozinho | Loop de ferramentas com confirmação humana (API do Claude) |
 
 ## Rodar
 
-Requer Node 22.18 ou mais novo (roda TypeScript direto, sem build).
+Requer Java 21 e Maven 3.9. No Linux, o OCR também precisa de `sudo apt-get install tesseract-ocr`.
 
 ```bash
-npm ci
-npm run check                        # typecheck + 67 testes unitários
-npx playwright install chromium
-npm run e2e                          # E2E do painel e do OCR
-node apps/painel-saude/demo/iniciar.ts   # painel em http://localhost:4100
-node apps/ocr-poka-yoke/servidor.ts      # OCR em http://localhost:4200
-node estudos/perf-consulta/bench.ts      # benchmark da consulta
+mvn verify                                              # 97 testes unitários e de integração
+mvn verify -Pe2e                                        # mais 6 E2E do painel e do OCR (o Playwright baixa o navegador)
+mvn -pl apps/painel-saude spring-boot:test-run@demo     # painel em http://localhost:4100
+mvn -pl apps/ocr-poka-yoke spring-boot:run              # OCR em http://localhost:4200
+mvn -pl estudos/perf-consulta compile exec:java         # benchmark da consulta (cerca de 1 minuto)
 ```
 
 ## Decisões
 
-- **Sem framework onde não precisa.** Os servidores usam `node:http`, os testes usam `node:test`, o banco do estudo usa `node:sqlite`. Menos dependência, mais fácil de ler.
+- **Framework só onde ajuda.** Os dois aplicativos web usam Spring Boot; os pacotes de regra são Java puro (o `lazy-rehash` usa Bouncy Castle para o scrypt).
 - **Todo teste de regra de negócio nasceu de um defeito.** O [catálogo de casos de borda](https://github.com/VitraSan/portfolio-qa/blob/main/docs/qa/casos-de-borda.md) liga cada bug ao teste que impede a volta dele.
+- **Java 21 na prática.** Records e interfaces seladas no domínio, threads virtuais no painel.
+- **A versão anterior continua disponível.** A primeira implementação, em TypeScript, está na tag [`versao-node`](https://github.com/VitraSan/portfolio-dev/tree/versao-node).
 - **Dados fictícios.** Nenhum código, nome, tabela ou dado de empresa: só os problemas e as soluções.
 
 ## Licença

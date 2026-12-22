@@ -1,0 +1,15 @@
+server:
+  port: 4100
+
+painel:
+  intervalo: 5s
+  espera-reinicio: 30s
+  # Exemplo de serviço:
+  # servicos:
+  #   - id: api-pedidos
+  #     nome: API de pedidos
+  #     url: http://127.0.0.1:8080/actuator/health
+  #     timeout: 3s
+  #     lento: 1500ms
+  #     reiniciar: [systemctl, restart, api-pedidos]
+  servicos: []

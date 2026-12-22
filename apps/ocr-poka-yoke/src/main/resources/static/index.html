@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poka-yoke de etiqueta por OCR</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Conferência de etiqueta por OCR</h1>
+    <p class="sub">A leitura é feita neste servidor, com o Tesseract local. Nada vai para a internet.</p>
+    <form id="form">
+      <label>Valor esperado <input id="esperado" name="esperado" required autocomplete="off" value="1M8GDM9AXKP042788"></label>
+      <div class="linha">
+        <label class="arquivo">Foto da etiqueta <input id="foto" type="file" accept="image/*" capture="environment"></label>
+        <button id="amostra" type="button">Gerar amostra</button>
+        <label class="check"><input id="erro-amostra" type="checkbox"> amostra com um caractere errado</label>
+      </div>
+      <canvas id="imagem" width="900" height="160" aria-label="Imagem que será lida"></canvas>
+      <button id="ler" type="submit">Ler e conferir</button>
+    </form>
+    <section id="resultado" aria-live="polite" data-estado="vazio"></section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

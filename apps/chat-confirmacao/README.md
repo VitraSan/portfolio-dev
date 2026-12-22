@@ -1,11 +1,11 @@
 # chat-confirmacao
 
 Assistente de almoxarifado (dados fictícios) que consulta à vontade, mas **não altera nada sem o usuário confirmar**.
-Usa a API do Claude (`claude-opus-5-5`) com o SDK oficial.
+Usa a API do Claude (`claude-opus-5-6`) com o SDK oficial para Java.
 
 ```bash
 ant auth login      # ou defina ANTHROPIC_API_KEY
-node apps/chat-confirmacao/src/cli.ts
+mvn -q -pl apps/chat-confirmacao compile exec:java
 ```
 
 ```
@@ -19,6 +19,6 @@ ação pendente e o loop para. Confirmar executa; recusar devolve ao modelo um r
 Todos os resultados de um turno voltam numa única mensagem, e o conteúdo completo da resposta volta ao histórico.
 Ferramentas com `strict: true`; fallback automático da API em caso de recusa do classificador.
 
-**Testes:** 9 testes rodam offline com um modelo roteirizado (sem custo e sem rede): nada muda antes da
+**Testes:** 8 testes rodam offline com um modelo roteirizado (sem custo e sem rede): nada muda antes da
 confirmação, recusa não altera dados, ação sem decisão conta como recusa, erro de negócio volta como `is_error`,
 loop de ferramentas tem limite. A integração com a API real não foi exercitada neste repositório.
