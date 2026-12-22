@@ -17,4 +17,4 @@ curl -X POST "http://127.0.0.1:4102/lento?ms=1000" # deixa outro lento
 
 **Testes:** unitários do monitor (com relógio e checagem injetados) e E2E com Playwright: derrubar,
 ver o alarme, cancelar o restart, confirmar o restart, ver voltar; lentidão sem alarme; API sem confirmação; path traversal.
-Plano de teste em [docs/qa/plano-de-teste-painel.md](../../docs/qa/plano-de-teste-painel.md).
+Plano de teste em [portfolio-qa](https://github.com/VitraSan/portfolio-qa/blob/main/docs/qa/plano-de-teste-painel.md).

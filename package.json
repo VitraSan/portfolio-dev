@@ -1,8 +1,8 @@
 {
-  "name": "portfolio-dev-qa",
+  "name": "portfolio-dev",
   "private": true,
   "type": "module",
-  "description": "Projetos de dev e QA inspirados em problemas reais de sistemas industriais, refeitos do zero com dados fictícios.",
+  "description": "Projetos de dev inspirados em problemas reais de sistemas industriais, refeitos do zero com dados fictícios.",
   "engines": {
     "node": ">=22.18"
   },
